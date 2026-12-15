@@ -13,7 +13,7 @@ app.innerHTML = `
         <a href="#direction">Product direction</a>
         <a href="#acquisition">Acquisition</a>
       </div>
-      <a class="nav-cta" href="mailto:hello@d0g.ai?subject=d0g.ai%20acquisition">Get the brief <span>↗</span></a>
+      <a class="nav-cta" href="#interest">Get the brief <span>↘</span></a>
     </nav>
 
     <section class="hero">
@@ -25,7 +25,7 @@ app.innerHTML = `
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#principles">Explore the model <span>↓</span></a>
-          <a class="button button-quiet" href="#acquisition">Acquire d0g.ai <span>↗</span></a>
+          <a class="button button-quiet" href="#interest">Register interest <span>↘</span></a>
         </div>
       </div>
       <div class="hero-mark" aria-hidden="true">
@@ -140,8 +140,46 @@ app.innerHTML = `
         <strong>d0g.ai</strong>
         <span class="card-label">Positioning</span>
         <b>Day Zero Guard</b>
-        <a class="button button-dark" href="mailto:hello@d0g.ai?subject=d0g.ai%20acquisition">Request acquisition brief <span>↗</span></a>
+        <a class="button button-dark" href="#interest">Request acquisition brief <span>↘</span></a>
       </div>
+    </section>
+
+    <section class="interest" id="interest">
+      <div>
+        <p class="kicker">Private inquiry</p>
+        <h2>Interested in d0g.ai?</h2>
+        <p>Leave your details and a short note. We’ll follow up about acquisition or strategic partnership inquiries.</p>
+      </div>
+      <form
+        class="interest-form"
+        action="https://formspree.io/f/xpqorgdp"
+        method="POST"
+      >
+        <input type="hidden" name="_subject" value="d0g.ai acquisition or partnership inquiry" />
+        <label>
+          <span>Name</span>
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Work email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Inquiry</span>
+          <select name="inquiry_type" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="domain-acquisition">Domain acquisition</option>
+            <option value="strategic-partnership">Strategic partnership</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="4" placeholder="Tell us briefly what you have in mind." required></textarea>
+        </label>
+        <button class="button button-primary" type="submit">Send inquiry <span>↗</span></button>
+        <p class="form-note">Your information will only be used to respond to this inquiry.</p>
+      </form>
     </section>
 
     <footer>
@@ -161,4 +199,9 @@ app.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     trackEvent('link_click', { label: link.textContent.trim() });
   });
+});
+
+const interestForm = app.querySelector('.interest-form');
+interestForm?.addEventListener('submit', () => {
+  trackEvent('submit_interest_form', { form_id: 'domain-interest' });
 });

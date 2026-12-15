@@ -1,4 +1,4 @@
-(function(){const r=document.createElement("link").relList;if(r&&r.supports&&r.supports("modulepreload"))return;for(const e of document.querySelectorAll('link[rel="modulepreload"]'))t(e);new MutationObserver(e=>{for(const a of e)if(a.type==="childList")for(const i of a.addedNodes)i.tagName==="LINK"&&i.rel==="modulepreload"&&t(i)}).observe(document,{childList:!0,subtree:!0});function o(e){const a={};return e.integrity&&(a.integrity=e.integrity),e.referrerPolicy&&(a.referrerPolicy=e.referrerPolicy),e.crossOrigin==="use-credentials"?a.credentials="include":e.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function t(e){if(e.ep)return;e.ep=!0;const a=o(e);fetch(e.href,a)}})();const n=document.querySelector("#app");n.innerHTML=`
+(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const e of document.querySelectorAll('link[rel="modulepreload"]'))o(e);new MutationObserver(e=>{for(const a of e)if(a.type==="childList")for(const r of a.addedNodes)r.tagName==="LINK"&&r.rel==="modulepreload"&&o(r)}).observe(document,{childList:!0,subtree:!0});function p(e){const a={};return e.integrity&&(a.integrity=e.integrity),e.referrerPolicy&&(a.referrerPolicy=e.referrerPolicy),e.crossOrigin==="use-credentials"?a.credentials="include":e.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function o(e){if(e.ep)return;e.ep=!0;const a=p(e);fetch(e.href,a)}})();const n=document.querySelector("#app");n.innerHTML=`
   <main class="site-shell">
     <nav class="nav">
       <a class="wordmark" href="/" aria-label="d0g.ai home">
@@ -9,7 +9,7 @@
         <a href="#direction">Product direction</a>
         <a href="#acquisition">Acquisition</a>
       </div>
-      <a class="nav-cta" href="mailto:hello@d0g.ai?subject=d0g.ai%20acquisition">Get the brief <span>↗</span></a>
+      <a class="nav-cta" href="#interest">Get the brief <span>↘</span></a>
     </nav>
 
     <section class="hero">
@@ -21,7 +21,7 @@
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#principles">Explore the model <span>↓</span></a>
-          <a class="button button-quiet" href="#acquisition">Acquire d0g.ai <span>↗</span></a>
+          <a class="button button-quiet" href="#interest">Register interest <span>↘</span></a>
         </div>
       </div>
       <div class="hero-mark" aria-hidden="true">
@@ -136,8 +136,46 @@
         <strong>d0g.ai</strong>
         <span class="card-label">Positioning</span>
         <b>Day Zero Guard</b>
-        <a class="button button-dark" href="mailto:hello@d0g.ai?subject=d0g.ai%20acquisition">Request acquisition brief <span>↗</span></a>
+        <a class="button button-dark" href="#interest">Request acquisition brief <span>↘</span></a>
       </div>
+    </section>
+
+    <section class="interest" id="interest">
+      <div>
+        <p class="kicker">Private inquiry</p>
+        <h2>Interested in d0g.ai?</h2>
+        <p>Leave your details and a short note. We’ll follow up about acquisition or strategic partnership inquiries.</p>
+      </div>
+      <form
+        class="interest-form"
+        action="https://formspree.io/f/xpqorgdp"
+        method="POST"
+      >
+        <input type="hidden" name="_subject" value="d0g.ai acquisition or partnership inquiry" />
+        <label>
+          <span>Name</span>
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Work email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Inquiry</span>
+          <select name="inquiry_type" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="domain-acquisition">Domain acquisition</option>
+            <option value="strategic-partnership">Strategic partnership</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="4" placeholder="Tell us briefly what you have in mind." required></textarea>
+        </label>
+        <button class="button button-primary" type="submit">Send inquiry <span>↗</span></button>
+        <p class="form-note">Your information will only be used to respond to this inquiry.</p>
+      </form>
     </section>
 
     <footer>
@@ -145,4 +183,4 @@
       <span>Built for the unknown.</span>
     </footer>
   </main>
-`;const c=(s,r={})=>{typeof window.gtag=="function"&&window.gtag("event",s,r)};n.querySelectorAll("a").forEach(s=>{s.addEventListener("click",()=>{c("link_click",{label:s.textContent.trim()})})});
+`;const c=(s,t={})=>{typeof window.gtag=="function"&&window.gtag("event",s,t)};n.querySelectorAll("a").forEach(s=>{s.addEventListener("click",()=>{c("link_click",{label:s.textContent.trim()})})});const i=n.querySelector(".interest-form");i==null||i.addEventListener("submit",()=>{c("submit_interest_form",{form_id:"domain-interest"})});

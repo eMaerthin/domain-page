@@ -87,24 +87,39 @@ em { color: #b8ff37; font-style: normal; }
 .acquisition-card b { font-size: 1.15rem; }
 .button-dark { width: fit-content; margin-top: 18px; border-color: #0b0d0e; background: #0b0d0e; color: #b8ff37; }
 .button-dark span { color: #b8ff37; }
+.interest { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; padding: 90px 0; border-top: 1px solid #292d2e; }
+.interest h2 { margin-top: 15px; font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.06em; line-height: .98; }
+.interest > div > p:last-child { max-width: 390px; margin-top: 20px; color: #8e9493; line-height: 1.6; }
+.interest-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.interest-form label { display: grid; gap: 7px; }
+.interest-form label span { color: #8e9493; font: 600 .65rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+.interest-form input, .interest-form select, .interest-form textarea { width: 100%; padding: 12px; border: 1px solid #343a39; border-radius: 5px; background: #101313; color: #e8e8e5; font: inherit; font-size: .86rem; }
+.interest-form textarea { resize: vertical; }
+.interest-form input:focus, .interest-form select:focus, .interest-form textarea:focus { outline: 1px solid #b8ff37; border-color: #b8ff37; }
+.interest-form label:nth-of-type(4) { grid-column: 1 / -1; }
+.interest-form button { justify-self: start; cursor: pointer; }
+.form-note { align-self: center; color: #69716e; font-size: .72rem; line-height: 1.4; }
 footer { display: flex; justify-content: space-between; padding: 22px 0 35px; color: #626a68; font: .65rem ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; letter-spacing: .12em; }
 @media (max-width: 850px) {
   .site-shell { width: min(100% - 30px, 620px); }
   .nav-links { display: none; }
   .hero { grid-template-columns: 1fr; gap: 50px; min-height: 0; padding: 90px 0 80px; }
   .hero-mark { width: min(100%, 420px); justify-self: center; }
-  .principle-grid, .direction-layout, .standards, .acquisition { grid-template-columns: 1fr; }
+  .principle-grid, .direction-layout, .standards, .acquisition, .interest { grid-template-columns: 1fr; }
   .principle-grid article { min-height: 0; }
   .principle-grid h3 { margin-top: 38px; }
   .direction-layout { gap: 40px; }
   .standards { gap: 35px; }
   .acquisition { gap: 35px; padding: 30px; }
+  .interest { gap: 35px; }
 }
 @media (max-width: 520px) {
   h1 { font-size: clamp(3.4rem, 17vw, 5.5rem); }
   .hero-actions, .intro-strip { grid-template-columns: 1fr; display: grid; }
   .button { justify-content: center; }
   .intro-strip { gap: 10px; }
+  .interest-form { grid-template-columns: 1fr; }
+  .interest-form label:nth-of-type(4) { grid-column: auto; }
   .section, .standards { padding-top: 90px; }
   footer { display: grid; gap: 10px; }
 }
