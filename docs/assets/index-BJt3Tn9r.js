@@ -137,6 +137,9 @@
         <span class="card-label">Positioning</span>
         <b>Day Zero Guard</b>
         <a class="button button-dark" href="#interest">Request acquisition brief <span>↘</span></a>
+        <a class="sedo-link" href="https://sedo.com/search/details/?domain=d0g.ai&amp;origin=domaindetails" target="_blank" rel="noopener noreferrer">
+          View domain listing on Sedo <span>↗</span>
+        </a>
       </div>
     </section>
 

@@ -87,6 +87,8 @@ em { color: #b8ff37; font-style: normal; }
 .acquisition-card b { font-size: 1.15rem; }
 .button-dark { width: fit-content; margin-top: 18px; border-color: #0b0d0e; background: #0b0d0e; color: #b8ff37; }
 .button-dark span { color: #b8ff37; }
+.sedo-link { width: fit-content; color: #26310f; font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; }
+.sedo-link span { margin-left: 4px; text-decoration: none; }
 .interest { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; padding: 90px 0; border-top: 1px solid #292d2e; }
 .interest h2 { margin-top: 15px; font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.06em; line-height: .98; }
 .interest > div > p:last-child { max-width: 390px; margin-top: 20px; color: #8e9493; line-height: 1.6; }
